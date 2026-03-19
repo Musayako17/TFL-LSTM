@@ -6,10 +6,10 @@
 
 ## 中文
 
-本项目为针对 IPv6 拒绝服务攻击（DDoS）的防御系统研究，致力于在轻量化与实时性约束下实现高吞吐的网络流入侵检测。项目核心内容包含两个主要部分：**多源融合的流级特征数据集** 的构建与清洗，以及轻量化 **TFL-LSTM** 模型的结构设计与量化部署。
+本项目为针对 IPv6 拒绝服务攻击（DDoS）的防御系统研究，致力于在轻量化与实时性约束下实现高吞吐的网络流入侵检测。项目核心内容包含两个主要部分：**多源融合的包级特征数据集** 的构建与清洗，以及轻量化 **TFL-LSTM** 模型的结构设计与量化部署。
 
-### 1. 多源融合的流级特征数据集构建 (Dataset Builder)
-针对现有 IPv6 公开数据集匮乏、特征维度不全的问题，本项目提供了一套完整的流级特征提取体系。这部分需要用户在 `Dataset_Builder/Pcaps/` 目录下提供原始的数据流抓包文件（PCAP）。考虑到数据隐私与文件体量限制，我们未提供全部原始抓包，但开源了相关的构建脚本。
+### 1. 多源融合的包级特征数据集构建 (Dataset Builder)
+针对现有 IPv6 公开数据集匮乏、特征维度不全的问题，本项目提供了一套完整的包级特征提取体系。这部分需要用户在 `Dataset_Builder/Pcaps/` 目录下提供原始的数据流抓包文件（PCAP）。考虑到数据隐私与文件体量限制，我们未提供全部原始抓包，但开源了相关的构建脚本。
 
 > **注：** 本项目已提供构建完毕的参考数据集（位于 `Dataset/combined_ipv6_balanced_dataset.csv`），可以直接用于模型的全流程训练验证。
 
@@ -32,7 +32,7 @@ pip install -r requirements.txt
 
 ## English
 
-This project focuses on building an efficient DDoS defense system for IPv6 networks, with an emphasis on lightweight processing and real-time inference constraints. The core scope of the repository consists of two distinct components: the construction of a **multi-source fused flow-level feature dataset**, and the training workflow of the lightweight **TFL-LSTM** architecture.
+This project focuses on building an efficient DDoS defense system for IPv6 networks, with an emphasis on lightweight processing and real-time inference constraints. The core scope of the repository consists of two distinct components: the construction of a **multi-source fused packet-level feature dataset**, and the training workflow of the lightweight **TFL-LSTM** architecture.
 
 ### 1. Multi-source Fused Dataset Construction (Dataset Builder)
 To address the lack of diverse, high-quality IPv6 intrusion datasets, this repository provides a complete pipeline to process raw traffic captures. This section requires the user to supply their own raw packet capture files (PCAPs) under the `Dataset_Builder/Pcaps/` directory.
@@ -43,7 +43,7 @@ To address the lack of diverse, high-quality IPv6 intrusion datasets, this repos
 Using the constructed dataset, the framework trains and validates the TFL-LSTM intrusion detection model. The modeling process leverages feature selection mechanisms (ExtraTrees), structural network pruning constraints, and TFLite full integer (Int8) quantization techniques to optimize deployability.
 
 **Quick Start Recommendation:**
-Because generating flow-level features from raw PCAPs can be time-consuming, **we highly recommend directly running** `TFL-LSTM/4_TFL_LSTM.ipynb`. This notebook processes the pre-compiled fused dataset to complete the entire pipeline: from feature engineering and pruned model training, down to Int8 quantization and runtime artifact derivation.
+Because generating packet-level features from raw PCAPs can be time-consuming, **we highly recommend directly running** `TFL-LSTM/4_TFL_LSTM.ipynb`. This notebook processes the pre-compiled fused dataset to complete the entire pipeline: from feature engineering and pruned model training, down to Int8 quantization and runtime artifact derivation.
 
 ### Environment Setup
 All major software dependencies required to reproduce the environment have been documented in `requirements.txt`. It is recommended to use an isolated conda environment for testing:
