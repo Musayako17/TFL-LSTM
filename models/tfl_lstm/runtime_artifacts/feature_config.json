@@ -1,0 +1,24 @@
+{
+  "feature_order": [
+    "udp_srcport",
+    "ipv6_hlim",
+    "udp_length",
+    "ipv6_plen",
+    "ipv6_flow",
+    "udp_dstport",
+    "udp_checksum",
+    "tcp_hdr_len",
+    "tcp_srcport",
+    "tcp_checksum"
+  ],
+  "timesteps": 5,
+  "num_classes": 6,
+  "class_names": [
+    "BENIGN",
+    "LDAP",
+    "MSSQL",
+    "NETBIOS",
+    "SYN",
+    "UDP"
+  ]
+}
